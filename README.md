@@ -12,6 +12,8 @@ Personal portfolio website showcasing my projects, technical skills and web deve
 
 </div>
 
+![Tatsiana Drozd — Portfolio Preview](screenshots/portfolio-preview.png)
+
 ---
 
 ## About the Project
