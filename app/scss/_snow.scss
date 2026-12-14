@@ -1,0 +1,26 @@
+.snow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+// Скрываем снег при открытии модального окна
+
+body.modal-open .snow {
+  opacity: 0;
+}
+
+// Отключаем анимацию по настройкам пользователя
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}

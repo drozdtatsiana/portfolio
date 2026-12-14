@@ -1,0 +1,1839 @@
+@use "sass:meta";
+@use "reset";
+@use "vars" as *;
+@use "fonts";
+@use "global";
+@use "../../node_modules/swiper/swiper-bundle.css";
+@use "modal";
+@use "snow";
+
+ // ========================================
+// HEADER
+// ========================================
+
+.header {
+  position: relative;
+  z-index: 100;
+  padding: 12px 0;
+  background-color: $header-bg;
+  border-bottom: 1px solid $gold-accent;
+  color: $gold;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  // Навигация
+
+  &__menu {
+    flex-grow: 1;
+    min-width: 0;
+  }
+
+  &__menu-list {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__menu-item {
+    display: block;
+  }
+
+  &__menu-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-family: $font-main;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    color: $gold;
+
+    transition: color $transition;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: $gold-accent;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform $transition;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &--active {
+      color: $gold-accent;
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $gold-accent;
+      outline-offset: 5px;
+    }
+  }
+
+  // Звезда активного пункта меню
+
+  &__menu-star {
+    display: none;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: $gold;
+    fill: currentColor;
+  }
+
+  // Переключатель языков и бургер
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 25px;
+  }
+
+  // Декоративный разделитель
+
+  &__decoration {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 20px;
+  }
+
+  &__decoration-line {
+    display: block;
+    flex: 1;
+    height: 1px;
+    background-color: $gold-accent;
+  }
+
+  &__decoration-icon {
+    display: block;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    color: $gold;
+    fill: currentColor;
+  }
+
+  // Нижняя часть мобильного меню
+
+  &__menu-bottom {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 30px;
+  }
+
+  // Кнопка связи
+
+  &__contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 15px 20px;
+    box-sizing: border-box;
+    border: 1px solid $gold;
+    border-radius: 15px;
+    background-color: $gold;
+    color: $burgundy;
+    font-family: $font-main;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    transition:
+      background-color $transition,
+      border-color $transition,
+      color $transition,
+      box-shadow $transition;
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+      background-color: transparent;
+      border-color: $gold;
+      color: $gold;
+      box-shadow: 0 0 15px rgba($gold, 0.15);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $gold;
+      outline-offset: 4px;
+    }
+  }
+
+  &__contact-icon {
+    display: block;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    color: inherit;
+  }
+
+  &__contact-arrow {
+    display: block;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: inherit;
+    transition: transform $transition;
+  }
+
+  &__contact-btn:hover &__contact-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  // Социальные сети
+
+  &__social-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__social-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: $gold;
+    text-decoration: none;
+
+    transition:
+      color $transition,
+      transform $transition;
+
+    &:hover,
+    &:focus-visible {
+      color: $gold-accent;
+      transform: translateY(-3px);
+    }
+
+    &:focus-visible {
+      outline: 1px solid $gold;
+      outline-offset: 3px;
+    }
+  }
+
+  &__social-icon {
+    display: block;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    color: inherit;
+  }
+
+  // Затемнение страницы
+
+  &__overlay {
+    display: none;
+  }
+}
+
+
+// ========================================
+// LOGO
+// ========================================
+
+.logo {
+  display: block;
+  flex-shrink: 0;
+  width: 300px;
+  text-decoration: none;
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $gold-accent;
+    outline-offset: 5px;
+  }
+}
+
+
+// ========================================
+// ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ
+// ========================================
+
+.lang {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+
+  &__btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 0;
+    border: none;
+    background-color: transparent;
+    font-family: $font-main;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: $gold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color $transition;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: $gold-accent;
+      transform: scaleX(0);
+      transition: transform $transition;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &--active {
+      color: $gold-accent;
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid $gold;
+      outline-offset: 4px;
+    }
+  }
+
+  &__separator {
+    font-size: 14px;
+    color: $gold-accent;
+  }
+}
+
+
+// ========================================
+// BURGER
+// ========================================
+
+.burger {
+  position: relative;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: $gold;
+  cursor: pointer;
+
+  &__line {
+    display: block;
+    flex-shrink: 0;
+    width: 30px;
+    height: 2px;
+    border-radius: 10px;
+    background-color: currentColor;
+    transform-origin: center;
+
+    transition:
+      transform 0.35s ease,
+      opacity 0.3s ease,
+      background-color $transition;
+  }
+
+  &:hover {
+    color: $gold-accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $gold-accent;
+    outline-offset: 3px;
+  }
+
+  // Бургер превращается в крестик
+
+  &--active {
+
+    .burger__line {
+
+      &:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+
+      &:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+
+      &:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+    }
+  }
+}
+
+
+// ========================================
+// БЛОКИРОВКА ПРОКРУТКИ
+// ========================================
+
+body.menu-open {
+  overflow: hidden;
+}
+
+
+.hero {
+  background-color: $burgundy-dark;
+
+  background-image: url('../images/hero-bg2.jpg');
+
+  background-image: image-set(
+    url('../images/hero-bg2.avif') type('image/avif'),
+    url('../images/hero-bg2.webp') type('image/webp'),
+    url('../images/hero-bg2.jpg') type('image/jpeg')
+  );
+
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 50% 60%;
+  border-bottom: 1px solid $gold-accent;
+  // Внутренний контейнер
+
+  &__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    max-width: 500px;
+    min-height: calc(100vh - 90px);
+    padding: 40px 0 160px;
+    isolation: isolate;
+
+    // Декоративная линия со звездой
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: calc(50% - 60px);
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 560px;
+      height: 240px;
+      background-color: $gold-accent;
+
+      -webkit-mask-image: url('../images/hero-decoration.svg');
+      mask-image: url('../images/hero-decoration.svg');
+
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+
+      -webkit-mask-size: contain;
+      mask-size: contain;
+
+      -webkit-mask-position: center;
+      mask-position: center;
+
+      pointer-events: none;
+      z-index: -1;
+    }
+  }
+
+  // Портфолио
+
+  &__pretitle {
+    margin-bottom: 10px;
+    font-family: $font-main;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: $gold;
+  }
+
+  // Имя и фамилия
+
+  &__title {
+    margin-bottom: 15px;
+    font-family: $font-title;
+    font-size: 76px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: #750c36;
+  }
+
+  // Профессия
+
+  &__subtitle {
+    margin-bottom: 15px;
+    font-family: $font-main;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: $gold;
+  }
+
+  // Слоган
+
+  &__tagline {
+    margin-bottom: 25px;
+    font-family: $font-title;
+    font-size: 30px;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.3;
+    color: $gold-light;
+  }
+
+  // Контейнер кнопок
+
+  &__buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 460px;
+  }
+
+  // Общие стили кнопок
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+    padding: 12px 15px;
+    box-sizing: border-box;
+    border: 1px solid rgba($gold, 0.55);
+    border-radius: 18px;
+    background-color: $burgundy;
+    color: $gold;
+    font-family: $font-main;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    transition:
+      background-color $transition,
+      border-color $transition,
+      color $transition;
+
+    // Иконки кнопок
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      color: inherit;
+    }
+
+    // При наведении
+
+    &:hover {
+      background-color: $gold;
+      border:3px solid $burgundy;
+      color: $burgundy;
+    }
+
+    // При навигации с клавиатуры
+
+    &:focus-visible {
+      background-color: $gold;
+      border-color: $burgundy;
+      color: $burgundy;
+      outline: 2px solid $burgundy;
+      outline-offset: 4px;
+    }
+
+    // При нажатии
+
+    &:active {
+      background-color: $gold-accent;
+      border-color: $gold-accent;
+      color: $burgundy;
+    }
+  }
+}
+
+.about {
+  padding: 80px 0;
+  background-color: $about-bg;
+
+  &__title {
+    position: relative;
+    font-family: $font-main;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: $burgundy;
+    padding-bottom: 15px;
+    margin-bottom: 40px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 1px;
+      background-color: $gold-accent;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+  }
+
+  &__picture {
+    display: block;
+    flex-shrink: 0;
+    width: 380px;
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    border: 1px solid $gold-accent;
+    border-radius: 20px;
+    box-shadow: $card-shadow;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__content-title {
+    font-family: $font-title;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.15;
+    color: $burgundy;
+    margin-bottom: 25px;
+  }
+
+  &__text {
+    font-family: $font-main;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: $graphite;
+
+    &:not(:last-child) {
+      margin-bottom: 15px;
+    }
+  }
+}
+
+.services {
+  position: relative;
+  padding: 80px 0 0;
+  background-color: $services-bg;
+  text-align: center;
+  border-top: 1px solid $gold-accent;
+
+  // Верхняя декоративная звезда между секциями
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    background-color: $services-bg;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d4af76' d='M16 2 Q18 14 30 16 Q18 18 16 30 Q14 18 2 16 Q14 14 16 2Z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 24px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  // Заголовок секции Услуги
+
+  &__title {
+    position: relative;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    font-family: $font-main;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-align: left;
+    color: $burgundy;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 1px;
+      background-color: $gold-accent;
+    }
+  }
+
+  // Подзаголовок секции
+
+  &__subtitle {
+    margin-bottom: 40px;
+    font-family: $font-title;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    color: $burgundy;
+  }
+
+  // Сетка карточек
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 25px;
+    margin: 0 0 40px;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Карточка услуги
+
+  &__item {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+    min-height: 200px;
+    border: 1px solid $card-border;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: $card-bg;
+    box-shadow: $card-shadow;
+    text-align: left;
+
+    transition:
+      border-color $transition,
+      box-shadow $transition;
+
+    &:hover {
+      border-color: $gold-accent;
+      box-shadow: 0 6px 20px rgba($burgundy, 0.12);
+    }
+
+    // Общие стили декоративных звёзд
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      background-color: $gold-accent;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 0 Q18 14 32 16 Q18 18 16 32 Q14 18 0 16 Q14 14 16 0Z'/%3E%3C/svg%3E");
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: contain;
+      pointer-events: none;
+    }
+
+    // Большая звезда
+
+    &::before {
+      top: 20px;
+      right: 32px;
+      width: 22px;
+      height: 22px;
+    }
+
+    // Маленькая звезда
+
+    &::after {
+      top: 12px;
+      right: 13px;
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  // Блок с иконкой
+
+  &__icon-box {
+    --circle-size: 86px;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 130px;
+    background-color: $gold-light;
+
+    // Окружность вокруг иконки
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: var(--circle-size);
+      height: var(--circle-size);
+      border: 1px solid $gold-accent;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    // Вертикальный разделитель со звездой
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 20px;
+      bottom: 20px;
+      right: 0;
+      transform: translateX(50%);
+      width: 14px;
+      z-index: 1;
+
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d4af76' d='M16 0 Q18 14 32 16 Q18 18 16 32 Q14 18 0 16 Q14 14 16 0Z'/%3E%3C/svg%3E"),
+        linear-gradient($gold-accent, $gold-accent),
+        linear-gradient($gold-accent, $gold-accent);
+
+      background-repeat: no-repeat;
+
+      background-position:
+        center,
+        center top,
+        center bottom;
+
+      background-size:
+        14px 14px,
+        1px calc(50% - 15px),
+        1px calc(50% - 15px);
+
+      pointer-events: none;
+    }
+  }
+
+  // Иконка услуги
+
+  &__icon {
+    display: block;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    color: $burgundy;
+  }
+
+  // Содержимое карточки
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+    padding: 50px 25px;
+    background-color: $card-bg;
+  }
+
+  // Название услуги
+
+  &__item-title {
+    margin-bottom: 12px;
+    font-family: $font-main;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: $burgundy;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 35px;
+      height: 1px;
+      margin-top: 12px;
+      background-color: $gold-accent;
+    }
+  }
+
+  // Описание услуги
+
+  &__item-text {
+    font-family: $font-main;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: $graphite;
+  }
+
+  // Текст под карточками
+
+  &__text {
+    max-width: 850px;
+    margin: 0 auto 25px;
+    font-family: $font-title;
+    font-size: 26px;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.4;
+    color: $graphite;
+  }
+
+  // Кнопка Обсудить проект
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 30px;
+    border: 1px solid $gold;
+    border-radius: 18px;
+    background-color: $gold;
+    color: $burgundy;
+    font-family: $font-main;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+      background-color $transition,
+      color $transition,
+      border-color $transition,
+      box-shadow $transition;
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+      color: inherit;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+      background-color: $burgundy;
+      border-color: $burgundy;
+      color: $gold;
+      box-shadow: 0 4px 15px rgba($burgundy, 0.2);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $burgundy;
+      outline-offset: 4px;
+    }
+  }
+
+  // ====================================
+  // НИЖНИЙ ДЕКОРАТИВНЫЙ РАЗДЕЛИТЕЛЬ
+  // ====================================
+
+  &__divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    margin-top: 60px;
+    pointer-events: none;
+  }
+
+  // Горизонтальные линии
+
+  &__divider-line {
+    display: block;
+    flex: 1;
+    height: 1px;
+    background-color: rgba($burgundy, 0.4);
+  }
+
+  // Контейнер звёздочек
+
+  &__divider-stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 12px;
+  }
+
+  // Общие стили звёздочек
+
+  &__divider-star {
+    display: block;
+    flex-shrink: 0;
+    fill: currentColor;
+
+    // Центральная бордовая звезда
+
+    &--large {
+      width: 28px;
+      height: 28px;
+      color: $burgundy;
+    }
+
+    // Боковые золотые звёздочки
+
+    &--small {
+      width: 12px;
+      height: 12px;
+      color: $gold-accent;
+    }
+  }
+}
+
+// ========================================
+// SKILLS
+// ========================================
+
+.skills {
+  padding: 80px 0;
+  background-color: $burgundy;
+  border-bottom: 1px solid $gold-accent;
+
+  // Основное содержимое секции
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  // Левая часть секции
+
+  &__heading {
+    position: relative;
+    flex-shrink: 0;
+    width: 330px;
+    padding-right: 30px;
+
+    // Вертикальный разделитель
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: $gold-accent;
+    }
+  }
+
+  // Заголовок Навыки
+
+  &__title {
+    position: relative;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    font-family: $font-main;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-align: left;
+    color: $gold;
+
+    // Декоративное подчёркивание
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 1px;
+      background-color: $gold-accent;
+    }
+  }
+
+  // Подзаголовок
+
+  &__text {
+    font-family: $font-title;
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.15;
+    color: $gold;
+
+    span {
+      display: block;
+      color: $gold-accent;
+      font-style: italic;
+    }
+  }
+
+  // Сетка карточек
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    flex: 1;
+    min-width: 0;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Карточка навыка
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 115px;
+    padding: 15px 5px;
+    gap: 10px;
+    border: 1px solid $gold-accent;
+    border-radius: 15px;
+    text-align: center;
+    background-color: rgba($gold, 0.03);
+
+    transition:
+      background-color $transition,
+      border-color $transition,
+      box-shadow $transition;
+
+    // Золотистая подсветка при наведении
+
+    &:hover {
+      background-color: rgba($gold, 0.1);
+      border-color: $gold;
+      box-shadow: 0 0 15px rgba($gold, 0.3);
+    }
+  }
+
+  // Иконки
+
+  &__icon {
+    display: block;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    color: $gold;
+  }
+
+  // Название навыка
+
+  &__name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    font-family: $font-main;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: $gold;
+
+    span {
+      display: block;
+    }
+  }
+}
+
+.projects {
+  padding: 60px 0 80px;
+  background-color: $projects-bg;
+
+  // Заголовок секции
+
+  &__title {
+    position: relative;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    font-family: $font-main;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: $burgundy;
+
+    // Декоративное подчёркивание
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 1px;
+      background-color: $gold-accent;
+    }
+  }
+
+  // Подзаголовок От идеи до реализации
+
+  &__subtitle {
+    margin-bottom: 40px;
+    font-family: $font-title;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: $burgundy;
+  }
+
+  // Сетка карточек
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 25px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    min-width: 0;
+  }
+
+  // Карточка проекта
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background-color: $card-bg;
+    border: 1px solid $card-border;
+    border-bottom: 3px solid $burgundy;
+    border-radius: 20px;
+    box-shadow: $card-shadow;
+    overflow: hidden;
+
+    transition:
+      box-shadow $transition,
+      border-color $transition,
+      transform $transition;
+
+    &:hover,
+    &:focus-within {
+      transform: translateY(-4px);
+      border-color: $gold-accent;
+      border-bottom-color: $burgundy;
+      box-shadow: 0 8px 24px rgba($burgundy, 0.15);
+    }
+  }
+
+  // Панель браузера
+
+  &__browser {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 15px;
+    box-sizing: border-box;
+    background-color: $burgundy;
+    color: $gold;
+    border-bottom: 1px solid $gold-accent;
+  }
+
+  // Декоративные кружочки
+
+  &__dots {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 5px;
+  }
+
+  &__dot {
+    display: block;
+    width: 7px;
+    height: 7px;
+    background-color: $gold;
+    border-radius: 50%;
+  }
+
+  // Адресная строка
+
+  &__address {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    gap: 8px;
+    min-width: 0;
+    color: $gold;
+  }
+
+  // Иконка глобуса
+
+  &__globe {
+    display: block;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    color: $gold;
+  }
+
+  // Название проекта в адресной строке
+
+  &__url {
+    display: block;
+    min-width: 0;
+    padding-left: 8px;
+    font-family: $font-main;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: $gold;
+    border-left: 1px solid rgba($gold, 0.6);
+  }
+
+  // Иконка лупы
+
+  &__search {
+    display: block;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    color: $gold;
+  }
+
+  // Изображение проекта
+
+  &__picture {
+    display: block;
+    width: calc(100% - 16px);
+    aspect-ratio: 16 / 8;
+    flex-shrink: 0;
+    margin: 8px 8px 0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform $transition;
+  }
+
+  // Увеличение изображения при наведении
+
+  &__card:hover &__img,
+  &__card:focus-within &__img {
+    transform: scale(1.03);
+  }
+
+  // Содержимое карточки
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 20px;
+  }
+
+  // Название проекта
+
+  &__name {
+    margin-bottom: 12px;
+    font-family: $font-title;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: $burgundy;
+  }
+
+  // Описание проекта
+
+  &__text {
+    margin-bottom: 25px;
+    font-family: $font-main;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: $graphite;
+  }
+
+  // Контейнер кнопок
+
+  &__buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  // Общие стили кнопок
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: $font-main;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+      background-color $transition,
+      color $transition,
+      border-color $transition,
+      box-shadow $transition;
+
+    // Кнопка Смотреть сайт
+
+    &--primary {
+      background-color: $burgundy;
+      border-color: $burgundy;
+      color: $gold;
+
+      &:hover,
+      &:focus-visible,
+      &:active {
+        background-color: $gold;
+        border-color: $gold;
+        color: $burgundy;
+        box-shadow: 0 4px 12px rgba($burgundy, 0.12);
+      }
+    }
+
+    // Кнопка GitHub
+
+    &--outline {
+      background-color: $gold;
+      border-color: $gold;
+      color: $burgundy;
+
+      &:hover,
+      &:focus-visible,
+      &:active {
+        background-color: $burgundy;
+        border-color: $burgundy;
+        color: $gold;
+        box-shadow: 0 4px 12px rgba($burgundy, 0.12);
+      }
+    }
+
+    // Фокус при навигации с клавиатуры
+
+    &:focus-visible {
+      outline: 2px solid $burgundy;
+      outline-offset: 3px;
+    }
+  }
+
+  // Иконки кнопок
+
+  &__btn-icon {
+    display: block;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: inherit;
+    fill: currentColor;
+
+    &--github {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+// ========================================
+// FOOTER
+// ========================================
+
+.footer {
+  padding: 0 0 20px;
+  background-color: $burgundy;
+  color: $gold;
+
+  &__inner {
+    overflow: hidden;
+    border-radius: 0 0 8px 8px;
+    background-color: $burgundy;
+  }
+
+  // Верхняя часть футера
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    min-height: 74px;
+    padding: 15px 40px;
+  }
+
+  // Заголовок
+
+  &__title {
+    flex: 0 0 260px;
+    margin: 0;
+    font-family: $font-title;
+    font-size: 30px;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.1;
+    color: $gold;
+
+    span {
+      display: block;
+    }
+  }
+
+  // Вертикальный разделитель
+
+  &__top-divider {
+    flex-shrink: 0;
+    width: 1px;
+    height: 48px;
+    background-color: rgba($gold-accent, 0.8);
+  }
+
+  // Описание
+
+  &__text {
+    flex: 1;
+    max-width: 340px;
+    margin: 0;
+    font-family: $font-main;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: $gold;
+  }
+
+  // Кнопка Связаться со мной
+
+  &__contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 8px;
+    min-width: 215px;
+    min-height: 42px;
+    padding: 10px 18px;
+    box-sizing: border-box;
+    border: 1px solid $gold;
+    border-radius: 12px;
+    background-color: $gold;
+    color: $burgundy;
+    font-family: $font-main;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    transition:
+      background-color $transition,
+      border-color $transition,
+      color $transition;
+
+    span {
+      color: inherit;
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+      color: inherit;
+    }
+
+    // Иконка конверта
+
+    svg:first-child {
+      width: 20px;
+      height: 20px;
+    }
+
+    // Иконка стрелки
+
+    svg:last-child {
+      width: 16px;
+      height: 16px;
+      transition: transform $transition;
+    }
+
+    // Наведение
+
+    &:hover,
+    &:focus-visible {
+      background-color: transparent;
+      border-color: $gold;
+      color: $gold;
+
+      svg:last-child {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    // Нажатие
+
+    &:active {
+      background-color: $gold-accent;
+      border-color: $gold-accent;
+      color: $burgundy;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $gold;
+      outline-offset: 4px;
+    }
+  }
+
+  // Горизонтальный разделитель
+
+  &__divider {
+    width: 100%;
+    height: 1px;
+    background-color: rgba($gold-accent, 0.7);
+  }
+
+  // Нижняя часть футера
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    min-height: 65px;
+    padding: 10px 32px;
+  }
+
+  // Логотип
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: 220px;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: 1px solid $gold;
+      outline-offset: 4px;
+    }
+  }
+
+  &__logo-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  // Навигация
+
+  &__nav {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__nav-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__nav-item {
+    display: block;
+  }
+
+  // Ссылки навигации
+
+  &__nav-link {
+    display: inline-block;
+    font-family: $font-main;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: $gold;
+
+    transition: color $transition;
+
+    &:hover,
+    &:focus-visible {
+      color: $gold-accent;
+    }
+
+    &:focus-visible {
+      outline: 1px solid $gold;
+      outline-offset: 4px;
+    }
+  }
+
+  // Социальные иконки
+
+  &__social-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 22px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__social-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: $gold;
+    text-decoration: none;
+
+    transition:
+      color $transition,
+      transform $transition;
+
+    &:hover,
+    &:focus-visible {
+      color: $gold-accent;
+      transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+      outline: 1px solid $gold;
+      outline-offset: 4px;
+    }
+  }
+
+  &__social-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    color: inherit;
+  }
+}
+
+// ========================================
+// АДАПТИВНАЯ ВЁРСТКА
+// ========================================
+
+@include meta.load-css("media");
+

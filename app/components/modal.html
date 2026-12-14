@@ -1,0 +1,314 @@
+<!-- CONTACT MODAL -->
+
+<div
+    class="modal modal--crystal"
+    id="contact-modal"
+    aria-hidden="true"
+    hidden
+>
+
+    <!-- OVERLAY -->
+
+    <div
+        class="modal__overlay"
+        data-modal-close
+    ></div>
+
+    <!-- MODAL CONTENT -->
+
+    <div
+        class="modal__content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-modal-title"
+    >
+
+        <!-- CLOSE BUTTON -->
+
+        <button
+            class="modal__close"
+            type="button"
+            aria-label="Закрыть окно"
+            data-modal-close
+        >
+            <svg
+                class="modal__close-icon"
+                width="20"
+                height="20"
+                aria-hidden="true"
+            >
+                <use href="images/sprite.svg#close"></use>
+            </svg>
+        </button>
+
+        <!-- FORM CONTENT -->
+
+        <div class="modal__form-content">
+
+            <div class="modal__header">
+
+                <h2
+                    class="modal__title"
+                    id="contact-modal-title"
+                >
+                    Давайте обсудим
+                </h2>
+
+                <p class="modal__text">
+                    Расскажите, чем я могу быть полезна.
+                    Обсудим вашу идею, задачу или необходимую
+                    помощь с сайтом.
+                </p>
+
+            </div>
+
+            <!-- DECORATIVE DIVIDER -->
+
+            <div
+                class="modal__decoration"
+                aria-hidden="true"
+            >
+
+                <span class="modal__decoration-line"></span>
+
+                <svg
+                    class="modal__decoration-icon"
+                    width="20"
+                    height="20"
+                >
+                    <use href="images/sprite.svg#sparkle"></use>
+                </svg>
+
+                <span class="modal__decoration-line"></span>
+
+            </div>
+
+            <!-- CONTACT FORM -->
+
+            <form
+                class="modal__form"
+                id="contact-form"
+            >
+
+                <!-- NAME -->
+
+                <div class="modal__field">
+
+                    <label
+                        class="modal__label"
+                        for="user-name"
+                    >
+                        Ваше имя
+                    </label>
+
+                    <div class="modal__input-wrapper">
+
+                        <svg
+                            class="modal__icon"
+                            width="20"
+                            height="20"
+                            aria-hidden="true"
+                        >
+                            <use href="images/sprite.svg#user"></use>
+                        </svg>
+
+                        <input
+                            class="modal__input"
+                            type="text"
+                            id="user-name"
+                            name="from_name"
+                            placeholder="Введите имя"
+                            autocomplete="name"
+                            minlength="2"
+                            maxlength="80"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="modal__field">
+
+                    <label
+                        class="modal__label"
+                        for="user-email"
+                    >
+                        Электронная почта
+                    </label>
+
+                    <div class="modal__input-wrapper">
+
+                        <svg
+                            class="modal__icon"
+                            width="20"
+                            height="20"
+                            aria-hidden="true"
+                        >
+                            <use href="images/sprite.svg#email"></use>
+                        </svg>
+
+                        <input
+                            class="modal__input"
+                            type="email"
+                            id="user-email"
+                            name="reply_to"
+                            placeholder="Введите Email"
+                            autocomplete="email"
+                            maxlength="120"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- MESSAGE -->
+
+                <div class="modal__field">
+
+                    <label
+                        class="modal__label"
+                        for="user-message"
+                    >
+                        Сообщение
+                    </label>
+
+                    <div class="modal__input-wrapper modal__input-wrapper--textarea">
+
+                        <svg
+                            class="modal__icon"
+                            width="20"
+                            height="20"
+                            aria-hidden="true"
+                        >
+                            <use href="images/sprite.svg#message"></use>
+                        </svg>
+
+                        <textarea
+                            class="modal__input modal__textarea"
+                            id="user-message"
+                            name="message"
+                            placeholder="Ваше сообщение..."
+                            minlength="5"
+                            maxlength="3000"
+                            rows="4"
+                            required
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+
+                <button
+                    class="modal__submit"
+                    type="submit"
+                >
+
+                    <span>Отправить сообщение</span>
+
+                    <svg
+                        class="modal__submit-icon"
+                        width="20"
+                        height="20"
+                        aria-hidden="true"
+                    >
+                        <use href="images/sprite.svg#arrow-up-right"></use>
+                    </svg>
+
+                </button>
+
+                <!-- ERROR STATUS -->
+
+                <p
+                    class="modal__status"
+                    id="contact-modal-status"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+        </div>
+
+        <!-- SUCCESS MESSAGE -->
+
+        <div
+            class="modal__success"
+            id="contact-modal-success"
+            hidden
+        >
+
+            <div class="modal__success-icon-box">
+
+                <svg
+                    class="modal__success-icon"
+                    width="48"
+                    height="48"
+                    viewBox="0 0 48 48"
+                    fill="none"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M10 25L20 35L38 14"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+
+            </div>
+
+            <h2
+                class="modal__success-title"
+                id="contact-success-title"
+                tabindex="-1"
+            >
+                Спасибо за ваше сообщение!
+            </h2>
+
+            <div
+                class="modal__decoration"
+                aria-hidden="true"
+            >
+
+                <span class="modal__decoration-line"></span>
+
+                <svg
+                    class="modal__decoration-icon"
+                    width="20"
+                    height="20"
+                >
+                    <use href="images/sprite.svg#sparkle"></use>
+                </svg>
+
+                <span class="modal__decoration-line"></span>
+
+            </div>
+
+            <p class="modal__success-text">
+                Ваша заявка успешно отправлена.
+                <br>
+                Я свяжусь с вами в ближайшее время.
+            </p>
+
+            <button
+                class="modal__success-btn"
+                type="button"
+                data-modal-close
+            >
+                Закрыть
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- END CONTACT MODAL -->

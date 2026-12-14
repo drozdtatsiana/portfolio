@@ -1,0 +1,86 @@
+// Основные цвета
+
+$burgundy: #400c20;
+$burgundy-dark: #2b0816;
+$burgundy-accent: #800d30;
+
+$gold: #e8c58f;
+$gold-accent: #d4af76;
+$gold-light: #f5e6d3;
+
+// Шампанское
+
+$champagne: #e6d4b8;
+$champagne-light: #f5ebdd;
+$champagne-dark: #d8bf99;
+
+// Дополнительные цвета
+
+$graphite: #30343b;
+$cream: #fff8ee;
+$beige: #f5ebdd;
+$white: #ffffff;
+
+// Текст на бордовом фоне
+
+$text-on-burgundy: $champagne;
+$text-on-burgundy-accent: $gold;
+// Совместимость с существующими стилями
+
+$blue: $gold;
+$blue-accent: $gold-accent;
+$blue-dark: $burgundy;
+$light-gray: $cream;
+
+// Фон секций
+
+$header-bg: $burgundy;
+$hero-bg: $burgundy-dark;
+$about-bg: $champagne;
+$skills-bg: $burgundy;
+$services-bg: $champagne;
+$projects-bg: $champagne;
+$contacts-bg: $burgundy;
+$footer-bg: $burgundy-dark;
+
+// Карточки
+
+$card-bg: #f2e3cb;
+$card-border: #d4af76;
+$card-shadow: 0 4px 16px rgba($burgundy, 0.08);
+
+// Модальное окно
+
+$modal-bg: $cream;
+$overlay-bg: rgba($burgundy-dark, 0.75);
+
+// Шрифты
+
+$font-main: 'Manrope', sans-serif;
+$font-title: 'Cormorant Garamond', serif;
+
+// Плавность переходов
+
+$transition: 0.3s ease;
+/*
+// Colors
+$burgundy: #793B4C;
+$blue: #b5dcf3;
+$blue-accent: #7fc4ef;
+$blue-dark: #075c90;
+$graphite: #30343b;
+$light-gray: #e0e3e7;
+
+// Fonts
+$font-main: 'Manrope', sans-serif;
+$font-title: 'Cormorant Garamond', serif;
+
+// Transition
+$transition: 0.3s ease;
+
+$color-bg: #F5F4F2;
+$color-bg-secondary: #DCE5EF;
+$color-decoration: #A7BCD1;
+$color-accent: #793B4C;
+$color-text: #492530;
+*/
