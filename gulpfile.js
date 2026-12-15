@@ -77,16 +77,19 @@ function scripts() {
 
 function watching() {
   browserSync.init({
+    ui: false,
     server: {
       baseDir: 'app/'
     }
   });
-  watch(['app/scss/*.scss'], styles)
-  watch(['app/images/src'], images)
-  watch(['app/images/sprite'], sprites)
-  watch(['app/pages/*', 'app/components/*'], pages)
-  watch(['app/js/main.js'], scripts)
-  watch(['app/*.html']).on('change', browserSync.reload)
+
+  watch(['app/scss/*.scss'], styles);
+  watch(['app/images/src'], images);
+  watch(['app/images/sprite'], sprites);
+  watch(['app/pages/*', 'app/components/**/*.html'], pages);
+  watch(['app/js/main.js'], scripts);
+
+  watch(['app/*.html']).on('change', browserSync.reload);
 }
 
 function cleanDist() {
